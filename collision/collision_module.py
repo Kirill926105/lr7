@@ -45,3 +45,35 @@ def intersectionAreaRect(rect1, rect2):
     y_top = min(ay2, by2)
     
     return (x_right - x_left) * (y_top - y_bottom)
+
+def intersectionAreaMultiRect(rectangles):
+    from . import RectCorrectError
+    
+    # Если список пустой
+    if not rectangles:
+        return 0
+    
+    # Проверка всех прямоугольников на корректность
+    for i, rect in enumerate(rectangles, 1):
+        if not isCorrectRect(rect):
+            raise RectCorrectError(f"Прямоугольник {i} некоректный")
+    
+    # Находим общее пересечение всех прямоугольников
+    # 1. Левая граница - максимальная из всех левых границ
+    x_left = max(rect[0][0] for rect in rectangles)
+    # 2. Правая граница - минимальная из всех правых границ  
+    x_right = min(rect[1][0] for rect in rectangles)
+    # 3. Нижняя граница - максимальная из всех нижних границ
+    y_bottom = max(rect[0][1] for rect in rectangles)
+    # 4. Верхняя граница - минимальная из всех верхних границ
+    y_top = min(rect[1][1] for rect in rectangles)
+    
+    # Если нет общего пересечения
+    if x_left >= x_right or y_bottom >= y_top:
+        return 0
+    
+    # Вычисляем площадь общего пересечения
+    width = x_right - x_left
+    height = y_top - y_bottom
+    
+    return width * height
