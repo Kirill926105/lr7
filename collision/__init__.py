@@ -3,5 +3,6 @@ class RectCorrectError(ValueError):
 
 from .collision_module import (
     isCorrectRect,
-    isCollisionRect
+    isCollisionRect,
+    intersectionAreaRect
 )
